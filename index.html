@@ -67,11 +67,6 @@ h2{font-size:clamp(32px,4.4vw,48px)}
 .tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
 .reel figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:14px}
 .reel small{color:#a3a3a8;font-size:13px}
-.process{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
-.process p{color:var(--muted);margin:12px 0 0;max-width:42ch}
-.process figure{margin:0}
-.process video,.process img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
-.process figcaption{font-size:13px;color:var(--muted);padding-top:8px}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
 dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
@@ -86,7 +81,6 @@ dialog::backdrop{background:rgba(8,8,10,.94)}
 .lb button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a40;background:#18181b;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
 .lb button:hover{background:#26262b}
 .lb button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(max-width:900px){.process{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.process>div{grid-column:1/-1}}
 @media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:minmax(0,1fr)}.grid{columns:2 150px;column-gap:12px}.piece{margin-bottom:18px}.piece figcaption{flex-direction:column;gap:0}.piece small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.piece img{transition:none}}
 </style>
@@ -98,7 +92,7 @@ dialog::backdrop{background:rgba(8,8,10,.94)}
       <h1>Satvik Singh</h1>
       <p class="lede">Drawings, digital paintings, ink and Blender renders. Characters, rooms, robots and the odd summer sky.</p>
     </div>
-    <nav aria-label="Sections"><a href="#work">Drawings</a><a href="#renders">3D renders</a><a href="#process">Process</a></nav>
+    <nav aria-label="Sections"><a href="#work">Drawings</a><a href="#renders">3D renders</a></nav>
   </div>
 </header>
 <section class="hero" aria-label="Featured painting">
@@ -123,13 +117,6 @@ dialog::backdrop{background:rgba(8,8,10,.94)}
   </div>
 </section>
 
-<section class="band" id="process">
-  <div class="wrap process">
-    <div><h2>On the tablet</h2><p>A tree with a swing, a nest, a paper plane and someone resting against the trunk. Line first, then loose layered colour on graph paper.</p></div>
-    <figure><button class="plain" type="button" data-open="tree-tablet" aria-label="Open Tree with a swing" style="all:unset;display:block;cursor:zoom-in"><img src="media/tree-tablet.jpg" alt="Drawing of a large tree with green and yellow foliage, a rope swing, a bird's nest and a small figure sitting at its base" width="1074" height="1600" loading="lazy"></button><figcaption>Finished drawing</figcaption></figure>
-    <figure><video src="media/tree-live.mp4" poster="media/tree-live-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="Short clip of the tree drawing on the tablet"></video><figcaption>The same piece, on the tablet</figcaption></figure>
-  </div>
-</section>
 
 <footer class="band"><div class="wrap"><span>Satvik Singh, drawings and 3D</span><span>All work by the artist</span></div></footer>
 
@@ -187,7 +174,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
 for(const v of document.querySelectorAll('video[data-auto]'))vio.observe(v);
 
-const all=[hero,...art,...reels.map(r=>({...r,video:true})),{id:'tree-live',t:'Tree with a swing, on the tablet',m:'Process clip',video:true,poster:'tree-live-poster'}];
+const all=[hero,...art,...reels.map(r=>({...r,video:true}))];
 const lb=document.getElementById('lb'),stage=document.getElementById('stage'),cap=document.getElementById('lbcap');
 let list=all,idx=0;
 const show=()=>{
@@ -198,7 +185,7 @@ const show=()=>{
   cap.innerHTML=`${esc(p.t)}<small>${esc(p.m)} · ${idx+1} of ${list.length}</small>`;
 };
 const open=id=>{
-  list=all.filter(p=>p.video||p===hero||filter==='all'||p.k===filter||p.id==='tree-tablet');
+  list=all.filter(p=>p.video||p===hero||filter==='all'||p.k===filter);
   idx=Math.max(0,list.findIndex(p=>p.id===id));
   if(idx<0||list[idx].id!==id){list=all;idx=all.findIndex(p=>p.id===id)}
   show();
