@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satvik Singh portfolio</title>
-<meta name="claude:search" content="An artist's portfolio of drawings, digital paintings, ink sketches and Blender 3D renders. Visitors browse a filterable masonry gallery, open any piece full size, and watch looping 3D animations. Sky-blue header over a wide painted street scene, white gallery wall, and a dark screening room for the renders.">
+<meta name="claude:search" content="An artist's portfolio of drawings, digital paintings, ink sketches and Blender 3D renders. Visitors browse a filterable masonry gallery, open any piece full size, and watch looping 3D animations. Sky-blue header, white gallery wall, and a dark screening room for the renders.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,18 +26,13 @@ a{color:inherit}
 h1,h2{font-family:Syne,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.top{background:var(--sky);color:var(--skyink);padding-bottom:28px}
+.top{background:var(--sky);color:var(--skyink)}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
 h1{font-size:clamp(44px,8vw,96px)}
 .lede{margin:14px 0 0;font-size:17px;max-width:46ch}
 nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
 nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
 nav a:hover,nav a:focus-visible{border-color:currentColor;outline:none}
-.hero{background:var(--sky);padding:0 max(5vw,16px)}
-.hero button{all:unset;cursor:zoom-in;display:block;max-width:1240px;margin:0 auto}
-.hero img{width:100%;height:auto}
-.hero button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px 0 22px;color:var(--skyink);font-size:14px}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
 h2{font-size:clamp(32px,4.4vw,48px)}
 .head p{margin:8px 0 0;color:var(--muted);max-width:52ch}
@@ -95,10 +90,6 @@ dialog::backdrop{background:rgba(8,8,10,.94)}
     <nav aria-label="Sections"><a href="#work">Drawings</a><a href="#renders">3D renders</a></nav>
   </div>
 </header>
-<section class="hero" aria-label="Featured painting">
-  <button type="button" data-open="sky-street" aria-label="Open Summer street, looking up"><img src="media/sky-street.jpg" alt="Digital painting looking up at a pale yellow apartment block with a red roofline, power lines and leafy trees under a bright cloudy sky" width="1600" height="829"></button>
-  <div class="cap"><span><b>Summer street, looking up</b></span><span>Digital painting</span></div>
-</section>
 
 <section class="band" id="work">
   <div class="wrap">
@@ -134,6 +125,7 @@ dialog::backdrop{background:rgba(8,8,10,.94)}
 {
 const art=[
  {id:'six-inches',t:'6 inches, 13315 km',m:'Sketch with watercolour wash',k:'drawing',w:1000,h:1600,a:'Two figures face each other, one in orange looking down, one in blue looking up, with a six-inch height gap and 13315 km marked between them'},
+ {id:'sky-street',t:'Summer street, looking up',m:'Digital painting',k:'painting',w:1600,h:829,a:'Digital painting looking up at a pale yellow apartment block with a red roofline, power lines and leafy trees under a bright cloudy sky'},
  {id:'robot-turnaround',t:'Wheel robot, front and side',m:'Ink turnaround',k:'drawing',w:1600,h:689,a:'Front and side view of a one-wheeled robot with a round eye, antennae and two clawed arms, drawn over guide lines'},
  {id:'ink-sketchbook',t:'Man with a pistol',m:'Brush pen in sketchbook',k:'ink',w:1126,h:1600,a:'Bold black brush-pen drawing of a man in a beret and cape holding a pistol beside a wall and a tall ladder'},
  {id:'armor-visor',t:'Armour study, gold visor',m:'Digital drawing',k:'drawing',w:942,h:1600,a:'Front view of a figure in green power armour with a gold visor'},
@@ -146,7 +138,6 @@ const art=[
  {id:'iso-bedroom',t:'Night room',m:'Blender render',k:'3d',w:1600,h:844,a:'Isometric 3D bedroom at night with an orange bed, yellow pillow, glowing window, a poster and a purple bedside lamp'},
  {id:'tree-tablet',t:'Tree with a swing',m:'Digital drawing',k:'drawing',w:1074,h:1600,a:'Large tree with a rope swing and a small figure resting at its base'},
 ];
-const hero={id:'sky-street',t:'Summer street, looking up',m:'Digital painting',k:'painting',w:1600,h:829};
 const reels=[
  {id:'render-loop',t:'Mannequin with mechanical arms',m:'Blender animation, looped',wide:true},
  {id:'render-0500',t:'Chess set',m:'Blender animation, 500 frames'},
@@ -175,7 +166,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
 for(const v of document.querySelectorAll('video[data-auto]'))vio.observe(v);
 
-const all=[hero,...art,...reels.map(r=>({...r,video:true}))];
+const all=[...art,...reels.map(r=>({...r,video:true}))];
 const lb=document.getElementById('lb'),stage=document.getElementById('stage'),cap=document.getElementById('lbcap');
 let list=all,idx=0;
 const show=()=>{
@@ -186,7 +177,7 @@ const show=()=>{
   cap.innerHTML=`${esc(p.t)}<small>${esc(p.m)} · ${idx+1} of ${list.length}</small>`;
 };
 const open=id=>{
-  list=all.filter(p=>p.video||p===hero||filter==='all'||p.k===filter);
+  list=all.filter(p=>p.video||filter==='all'||p.k===filter);
   idx=Math.max(0,list.findIndex(p=>p.id===id));
   if(idx<0||list[idx].id!==id){list=all;idx=all.findIndex(p=>p.id===id)}
   show();
