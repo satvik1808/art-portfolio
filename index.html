@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satvik Singh portfolio</title>
+<meta name="claude:search" content="An artist's portfolio of drawings, digital paintings, ink sketches and Blender 3D renders. Visitors browse a filterable masonry gallery, open any piece full size, and watch looping 3D animations. Sky-blue header over a wide painted street scene, white gallery wall, and a dark screening room for the renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: an artist's own wall, quiet so the work is loud
+   IDEA a studio show: a painted-sky entrance, a white gallery wall, a dark screening room
+   PICTURE the wide street painting as the entrance banner; the work itself everywhere after
+   COLOUR sky blue band, white wall, near-black screening room, roof red as the one accent
+   TYPE Syne 800 for the name and headings, Inter for captions
+   LAYOUT name and filters across the top, painting full width below; masonry 3/2/1 columns; renders in a 2-up grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#111216,#ecebe6);--sky:light-dark(#b9d2f3,#15243b);--skyink:light-dark(#0d1a2c,#e8f0fb);--muted:light-dark(#5b5f68,#a3a3a8);--red:light-dark(#d8322a,#ff5a4f);--line:light-dark(#e7e7ea,#2a2a2e);--card:light-dark(#f4f4f6,#1b1b1e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2{font-family:Syne,Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--sky);color:var(--skyink);padding-bottom:28px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+h1{font-size:clamp(44px,8vw,96px)}
+.lede{margin:14px 0 0;font-size:17px;max-width:46ch}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+nav a{text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:currentColor;outline:none}
+.hero{background:var(--sky);padding:0 max(5vw,16px)}
+.hero button{all:unset;cursor:zoom-in;display:block;max-width:1240px;margin:0 auto}
+.hero img{width:100%;height:auto}
+.hero button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto;padding:10px 0 22px;color:var(--skyink);font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+h2{font-size:clamp(32px,4.4vw,48px)}
+.head p{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip span{opacity:.7;font-weight:500;margin-left:4px}
+.grid{columns:3 300px;column-gap:20px}
+.piece{break-inside:avoid;margin:0 0 26px}
+.piece button{all:unset;display:block;width:100%;cursor:zoom-in;background:var(--card)}
+.piece button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.piece img{width:100%;height:auto;transition:opacity .2s}
+.piece button:hover img{opacity:.9}
+.piece figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:14px}
+.piece b{font-weight:600}
+.piece small{color:var(--muted);font-size:13px;text-align:right}
+.piece[hidden]{display:none}
+.dark{background:#0c0c0e;color:#ecebe6;--muted:#a3a3a8;--line:#2c2c31;--bg:#0c0c0e;--ink:#ecebe6}
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.reel{margin:0}
+.reel.wide{grid-column:1/-1}
+.reel .frame{position:relative;background:#000;cursor:zoom-in}
+.reel video,.reel img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.reel .frame:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.62);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+.reel figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:10px;font-size:14px}
+.reel small{color:#a3a3a8;font-size:13px}
+.process{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.process p{color:var(--muted);margin:12px 0 0;max-width:42ch}
+.process figure{margin:0}
+.process video,.process img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--card)}
+.process figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;color:#fff}
+dialog::backdrop{background:rgba(8,8,10,.94)}
+.lb{height:100%;display:grid;grid-template-rows:1fr auto;padding:16px}
+.lb .stage{display:grid;place-items:center;min-height:0}
+.lb .stage img,.lb .stage video{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;max-width:1240px;width:100%;margin:0 auto}
+.lb .bar p{margin:0;font-size:15px}
+.lb .bar small{color:#a3a3a8;display:block;font-size:13px}
+.lb .ctl{display:flex;gap:8px;flex:none}
+.lb button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a40;background:#18181b;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
+.lb button:hover{background:#26262b}
+.lb button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.process{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.process>div{grid-column:1/-1}}
+@media(max-width:600px){.top .wrap{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:minmax(0,1fr)}.grid{columns:2 150px;column-gap:12px}.piece{margin-bottom:18px}.piece figcaption{flex-direction:column;gap:0}.piece small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.piece img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>Satvik Singh</h1>
+      <p class="lede">Drawings, digital paintings, ink and Blender renders. Characters, rooms, robots and the odd summer sky.</p>
+    </div>
+    <nav aria-label="Sections"><a href="#work">Drawings</a><a href="#renders">3D renders</a><a href="#process">Process</a></nav>
+  </div>
+</header>
+<section class="hero" aria-label="Featured painting">
+  <button type="button" data-open="sky-street" aria-label="Open Summer street, looking up"><img src="media/sky-street.jpg" alt="Digital painting looking up at a pale yellow apartment block with a red roofline, power lines and leafy trees under a bright cloudy sky" width="1600" height="829"></button>
+  <div class="cap"><span><b>Summer street, looking up</b></span><span>Digital painting</span></div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Drawings and paintings</h2><p>Character studies, figure work and finished pieces, from brush pen in a sketchbook to tablet painting.</p></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by medium"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band dark" id="renders">
+  <div class="wrap">
+    <div class="head"><div><h2>3D renders</h2><p>Modelled, lit and animated in Blender. The loops play as you scroll past; tap any one to watch it large.</p></div></div>
+    <div class="reels" id="reels"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap process">
+    <div><h2>On the tablet</h2><p>A tree with a swing, a nest, a paper plane and someone resting against the trunk. Line first, then loose layered colour on graph paper.</p></div>
+    <figure><button class="plain" type="button" data-open="tree-tablet" aria-label="Open Tree with a swing" style="all:unset;display:block;cursor:zoom-in"><img src="media/tree-tablet.jpg" alt="Drawing of a large tree with green and yellow foliage, a rope swing, a bird's nest and a small figure sitting at its base" width="1074" height="1600" loading="lazy"></button><figcaption>Finished drawing</figcaption></figure>
+    <figure><video src="media/tree-live.mp4" poster="media/tree-live-poster.jpg" muted loop playsinline preload="none" data-auto aria-label="Short clip of the tree drawing on the tablet"></video><figcaption>The same piece, on the tablet</figcaption></figure>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>Satvik Singh, drawings and 3D</span><span>All work by the artist</span></div></footer>
+
+<dialog id="lb" aria-label="Artwork viewer">
+  <div class="lb">
+    <div class="stage" id="stage"></div>
+    <div class="bar">
+      <p id="lbcap"></p>
+      <div class="ctl"><button type="button" id="prev" aria-label="Previous">&#8592;</button><button type="button" id="next" aria-label="Next">&#8594;</button><button type="button" id="close" aria-label="Close">&#10005;</button></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+{
+const art=[
+ {id:'six-inches',t:'6 inches, 13315 km',m:'Sketch with watercolour wash',k:'drawing',w:1000,h:1600,a:'Two figures face each other, one in orange looking down, one in blue looking up, with a six-inch height gap and 13315 km marked between them'},
+ {id:'robot-turnaround',t:'Wheel robot, front and side',m:'Ink turnaround',k:'drawing',w:1600,h:689,a:'Front and side view of a one-wheeled robot with a round eye, antennae and two clawed arms, drawn over guide lines'},
+ {id:'ink-sketchbook',t:'Man with a pistol',m:'Brush pen in sketchbook',k:'ink',w:1126,h:1600,a:'Bold black brush-pen drawing of a man in a beret and cape holding a pistol beside a wall and a tall ladder'},
+ {id:'armor-visor',t:'Armour study, gold visor',m:'Digital drawing',k:'drawing',w:942,h:1600,a:'Front view of a figure in green power armour with a gold visor'},
+ {id:'horned-figure',t:'Horned figure with markings',m:'Character design, ink and wash',k:'drawing',w:1460,h:1600,a:'T-pose character with a faceless head, two patterned horns, a chest glyph and patterned forearm bands, wearing blue and green shorts'},
+ {id:'line-couple',t:'Mirror selfie',m:'Line drawing with green wash',k:'drawing',w:1000,h:1600,a:'Fine line drawing of a couple taking a mirror selfie, with a sweeping green brush stroke across the bottom'},
+ {id:'couple-notes-colour',t:'Mirror selfie, annotated',m:'Digital drawing with handwritten notes',k:'drawing',w:1000,h:1600,a:'The mirror-selfie couple coloured in, him in a black shirt, her in red and blue stripes, surrounded by handwritten notes and a six-inch height arrow'},
+ {id:'couple-notes-line',t:'Mirror selfie, annotated lines',m:'Line drawing with handwritten notes',k:'drawing',w:1000,h:1600,a:'Line version of the annotated mirror-selfie drawing with handwritten notes around both figures'},
+ {id:'marbled-spheres',t:'Marbled sky',m:'Digital collage',k:'painting',w:843,h:843,a:'Bright yellow, blue and green spheres float over swirling marbled colour above a grassy field with a single tree'},
+ {id:'white-on-black',t:'Figure in chalk light',m:'Digital sketch, white on black',k:'drawing',w:1340,h:1045,a:'Chalky white anatomical figure sketch on black with red accents along the arms and sides'},
+ {id:'armor-plain',t:'Armour study, lines and flats',m:'Digital drawing',k:'drawing',w:852,h:1448,a:'The same armoured figure as a flat-colour pass with an open visor'},
+ {id:'iso-bedroom',t:'Night room',m:'Blender render',k:'3d',w:1600,h:844,a:'Isometric 3D bedroom at night with an orange bed, yellow pillow, glowing window, a poster and a purple bedside lamp'},
+ {id:'tree-tablet',t:'Tree with a swing',m:'Digital drawing',k:'drawing',w:1074,h:1600,a:'Large tree with a rope swing and a small figure resting at its base'},
+];
+const hero={id:'sky-street',t:'Summer street, looking up',m:'Digital painting',k:'painting',w:1600,h:829};
+const reels=[
+ {id:'render-loop',t:'Mannequin with mechanical arms',m:'Blender animation, looped',wide:true},
+ {id:'render-0500',t:'Chess set',m:'Blender animation, 500 frames'},
+ {id:'render-well',t:'Wishing well',m:'Blender animation, 500 frames'},
+ {id:'render-figure',t:'Vinyl figure',m:'Blender render, short loop'},
+];
+const kinds=[['all','All'],['drawing','Drawing'],['painting','Painting'],['ink','Ink'],['3d','3D still']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid'),chips=document.getElementById('chips'),reelBox=document.getElementById('reels');
+grid.innerHTML=art.map(p=>`<figure class="piece" data-k="${p.k}"><button type="button" data-open="${p.id}" aria-label="Open ${esc(p.t)}"><img src="media/${p.id}.jpg" alt="${esc(p.a)}" width="${p.w}" height="${p.h}" loading="lazy"></button><figcaption><b>${esc(p.t)}</b><small>${esc(p.m)}</small></figcaption></figure>`).join('');
+const count=k=>k==='all'?art.length:art.filter(p=>p.k===k).length;
+chips.innerHTML=kinds.filter(([k])=>count(k)).map(([k,l],i)=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${i===0}">${l}<span>${count(k)}</span></button>`).join('');
+reelBox.innerHTML=reels.map(r=>`<figure class="reel${r.wide?' wide':''}"><div class="frame" tabindex="0" role="button" data-open="${r.id}" aria-label="Watch ${esc(r.t)}"><video src="media/${r.id}.mp4" poster="media/${r.id}-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video><span class="tag">Loop</span></div><figcaption><b>${esc(r.t)}</b><small>${esc(r.m)}</small></figcaption></figure>`).join('');
+
+let filter='all';
+try{const s=localStorage.getItem('pf-filter');if(s&&kinds.some(k=>k[0]===s)&&count(s))filter=s}catch(e){}
+const applyFilter=()=>{
+  for(const c of chips.querySelectorAll('.chip'))c.setAttribute('aria-pressed',String(c.dataset.k===filter));
+  for(const f of grid.querySelectorAll('.piece'))f.hidden=!(filter==='all'||f.dataset.k===filter);
+  try{localStorage.setItem('pf-filter',filter)}catch(e){}
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.k;applyFilter()});
+applyFilter();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
+for(const v of document.querySelectorAll('video[data-auto]'))vio.observe(v);
+
+const all=[hero,...art,...reels.map(r=>({...r,video:true})),{id:'tree-live',t:'Tree with a swing, on the tablet',m:'Process clip',video:true,poster:'tree-live-poster'}];
+const lb=document.getElementById('lb'),stage=document.getElementById('stage'),cap=document.getElementById('lbcap');
+let list=all,idx=0;
+const show=()=>{
+  const p=list[idx];
+  stage.innerHTML=p.video
+    ?`<video src="media/${p.id}.mp4" poster="media/${p.poster||p.id+'-poster'}.jpg" controls autoplay muted loop playsinline></video>`
+    :`<img src="media/${p.id}.jpg" alt="${esc(p.a||p.t)}">`;
+  cap.innerHTML=`${esc(p.t)}<small>${esc(p.m)} · ${idx+1} of ${list.length}</small>`;
+};
+const open=id=>{
+  list=all.filter(p=>p.video||p===hero||filter==='all'||p.k===filter||p.id==='tree-tablet');
+  idx=Math.max(0,list.findIndex(p=>p.id===id));
+  if(idx<0||list[idx].id!==id){list=all;idx=all.findIndex(p=>p.id===id)}
+  show();
+  if(!lb.open)lb.showModal();
+  for(const v of document.querySelectorAll('video[data-auto]'))v.pause();
+};
+const step=d=>{idx=(idx+d+list.length)%list.length;show()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-open]');if(t)open(t.dataset.open)});
+reelBox.addEventListener('keydown',e=>{const t=e.target.closest('[data-open]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(t.dataset.open)}});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+document.getElementById('close').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('stage'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+lb.addEventListener('close',()=>{stage.innerHTML='';for(const v of document.querySelectorAll('video[data-auto]')){const r=v.getBoundingClientRect();if(!reduce&&r.top<innerHeight&&r.bottom>0)v.play().catch(()=>{})}});
+}
+</script>
+</body>
+</html>
